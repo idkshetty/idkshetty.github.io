@@ -524,10 +524,10 @@
           >
             <span
               class="font-mono text-xs uppercase tracking-widest text-black font-bold mb-1"
-              >FRONT-END</span
+              >Frontend Development</span
             >
             <span class="font-sans text-base text-black/70 font-medium"
-              >HTML • CSS • JS</span
+              >HTML • CSS • JS • React • Tailwind CSS</span
             >
           </div>
           <div
@@ -535,10 +535,10 @@
           >
             <span
               class="font-mono text-xs uppercase tracking-widest text-black font-bold mb-1"
-              >BACK-END</span
+              >Backend Development</span
             >
             <span class="font-sans text-base text-black/70 font-medium"
-              >Firebase • Node.js • Python</span
+              >Firebase • Node.js • Python • Flask • Express.js</span
             >
           </div>
         </div>
@@ -1024,22 +1024,35 @@
         },
       ];
 
+      // Toggle to temporarily disable clicking on project cards
+      const DISABLE_PROJECT_CARD_CLICKS = true;
+
       function buildProjectCard(project) {
         const tags = (project.tags || []).map(
           (tag) =>
             `<span class="border border-black dark:border-white/20 text-[10px] uppercase font-bold tracking-widest text-black dark:text-white px-4 py-2">${tag}</span>`
         );
-
-        return `
-          <article class="reveal group bg-white/40 backdrop-blur-md dark:bg-[#0f172a]/40 border border-black dark:border-white/10 flex flex-col hover:-translate-y-2 transition-transform duration-500 shadow-[4px_4px_0px_0px_rgba(0,0,0,0)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
-            <div class="flex flex-col flex-grow p-12">
-              <div class="flex items-center gap-3 mb-6 flex-wrap">${tags.join("")}</div>
-              <h3 class="font-sans font-bold text-black dark:text-white mb-4 tracking-tight group-hover:underline underline-offset-4 decoration-2 text-4xl">${project.title}</h3>
-              <p class="font-sans text-base text-black/70 dark:text-white/70 mb-8 font-medium leading-relaxed">${project.description}</p>
-              <a class="mt-auto flex items-center gap-2 font-sans font-bold text-sm uppercase tracking-wider text-black dark:text-white group-hover:gap-4 transition-all duration-300 w-fit" href="${project.link || '#'}">
+        const titleClasses = DISABLE_PROJECT_CARD_CLICKS
+          ? "font-sans font-bold text-black dark:text-white mb-4 tracking-tight text-4xl"
+          : "font-sans font-bold text-black dark:text-white mb-4 tracking-tight group-hover:underline underline-offset-4 decoration-2 text-4xl";
+        const ctaMarkup = DISABLE_PROJECT_CARD_CLICKS
+          ? `<span class="mt-auto flex items-center gap-2 font-sans font-bold text-sm uppercase tracking-wider text-black dark:text-white w-fit opacity-40 pointer-events-none" aria-disabled="true">
                 View Case Study
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
-              </a>
+              </span>`
+          : `<a class="mt-auto flex items-center gap-2 font-sans font-bold text-sm uppercase tracking-wider text-black dark:text-white group-hover:gap-4 transition-all duration-300 w-fit" href="${project.link || '#'}">
+                View Case Study
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </a>`;
+        const cursorClass = DISABLE_PROJECT_CARD_CLICKS ? " cursor-default" : "";
+
+        return `
+          <article class="reveal group bg-white/40 backdrop-blur-md dark:bg-[#0f172a]/40 border border-black dark:border-white/10 flex flex-col hover:-translate-y-2 transition-transform duration-500 shadow-[4px_4px_0px_0px_rgba(0,0,0,0)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]${cursorClass}">
+            <div class="flex flex-col flex-grow p-12">
+              <div class="flex items-center gap-3 mb-6 flex-wrap">${tags.join("")}</div>
+              <h3 class="${titleClasses}">${project.title}</h3>
+              <p class="font-sans text-base text-black/70 dark:text-white/70 mb-8 font-medium leading-relaxed">${project.description}</p>
+              ${ctaMarkup}
             </div>
           </article>
         `;
@@ -1061,17 +1074,27 @@
             (tag) =>
               `<span class="border border-black dark:border-white/20 text-[10px] uppercase font-bold tracking-widest text-black dark:text-white px-4 py-2">${tag}</span>`
           );
-
-          return `
-            <article class="project-card-enter group bg-white/40 backdrop-blur-md dark:bg-[#0f172a]/40 border border-black dark:border-white/10 flex flex-col hover:-translate-y-2 transition-transform duration-500 shadow-[4px_4px_0px_0px_rgba(0,0,0,0)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]" style="animation-delay: ${index * 80}ms">
-              <div class="flex flex-col flex-grow p-12">
-                <div class="flex items-center gap-3 mb-6 flex-wrap">${tags.join("")}</div>
-                <h3 class="font-sans font-bold text-black dark:text-white mb-4 tracking-tight group-hover:underline underline-offset-4 decoration-2 text-4xl">${project.title}</h3>
-                <p class="font-sans text-base text-black/70 dark:text-white/70 mb-8 font-medium leading-relaxed">${project.description}</p>
-                <a class="mt-auto flex items-center gap-2 font-sans font-bold text-sm uppercase tracking-wider text-black dark:text-white group-hover:gap-4 transition-all duration-300 w-fit" href="${project.link || '#'}">
+          const titleClasses = DISABLE_PROJECT_CARD_CLICKS
+            ? "font-sans font-bold text-black dark:text-white mb-4 tracking-tight text-4xl"
+            : "font-sans font-bold text-black dark:text-white mb-4 tracking-tight group-hover:underline underline-offset-4 decoration-2 text-4xl";
+          const ctaMarkup = DISABLE_PROJECT_CARD_CLICKS
+            ? `<span class="mt-auto flex items-center gap-2 font-sans font-bold text-sm uppercase tracking-wider text-black dark:text-white w-fit opacity-40 pointer-events-none" aria-disabled="true">
                   View Case Study
                   <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                </a>
+                </span>`
+            : `<a class="mt-auto flex items-center gap-2 font-sans font-bold text-sm uppercase tracking-wider text-black dark:text-white group-hover:gap-4 transition-all duration-300 w-fit" href="${project.link || '#'}">
+                  View Case Study
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>`;
+          const cursorClass = DISABLE_PROJECT_CARD_CLICKS ? " cursor-default" : "";
+
+          return `
+            <article class="project-card-enter group bg-white/40 backdrop-blur-md dark:bg-[#0f172a]/40 border border-black dark:border-white/10 flex flex-col hover:-translate-y-2 transition-transform duration-500 shadow-[4px_4px_0px_0px_rgba(0,0,0,0)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]${cursorClass}" style="animation-delay: ${index * 80}ms">
+              <div class="flex flex-col flex-grow p-12">
+                <div class="flex items-center gap-3 mb-6 flex-wrap">${tags.join("")}</div>
+                <h3 class="${titleClasses}">${project.title}</h3>
+                <p class="font-sans text-base text-black/70 dark:text-white/70 mb-8 font-medium leading-relaxed">${project.description}</p>
+                ${ctaMarkup}
               </div>
             </article>
           `;
